@@ -28,7 +28,7 @@ You are supporting the Iterative Research & Refinement Playbook (IRRP) cycle for
 
 ## Context
 - Canonical transcript remains the Source of Truth.
-- ×component:TranscriptProjector concepts are realized in `src/lib/projector.ts` (action types, consent/KickGuard gates, section/audit emission, audit Markdown helper).
+- ⫻component:TranscriptProjector concepts are realized in `src/lib/projector.ts` (action types, consent/KickGuard gates, section/audit emission, audit Markdown helper).
 - Thin surface: `src/components/cycle-console.tsx` (IRRP Cycle Viewer + Tool-Robustness Monitor + KU Accumulator + Living Objective + MeTA signal).
 - State: `src/lib/store.ts` (Zustand persist, phase advance on KU accept).
 - Runtime: `src/lib/runtime.functions.ts` (server function calling Grok for phase drafts; consent required to accept into SoT).
