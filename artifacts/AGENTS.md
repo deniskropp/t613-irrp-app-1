@@ -1,0 +1,1 @@
+Preserve canon sigil ⫻ (U+2AFB).

@@ -1,0 +1,22 @@
+# Research App Configuration
+
+projector:
+  version: "0.2"
+  auditTraceEnabled: true
+  coherenceHintSource: "CoherenceMonitorBridge"
+
+irrp:
+  consumeAuditTrace: true
+  primarySignal: "@DeniOliK"
+  metaReflectionHook: true
+
+display:
+  preferredSurface: "t484-console"   # or t484-kirigami, ahp-client
+  expose:
+    - irrp-cycle-viewer
+    - tool-robustness-monitor
+
+runtime:
+  llmCallsViaNode: true
+  toolCallsViaNode: true
+  consentGatesRequired: true

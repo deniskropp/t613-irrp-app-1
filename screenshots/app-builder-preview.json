@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "IRRP Cycle",
+      "hasCanvas": false,
+      "bodyTextLen": 1204,
+      "bodyTextHash": "00456ff7bf396d5a8fdb1d68d525ae9714a139fce3cf04c828d32b80b2f10cfd",
+      "bodyTextPrefix": "⫻ OCS · IRRP IRRP Cycle Transcript ist die Wahrheit. Die Runtime",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "IRRP Cycle",
+      "hasCanvas": false,
+      "bodyTextLen": 1239,
+      "bodyTextHash": "7e77a3342db6393a017ca8f94f68d0fcf128cde72c9e60e8b5f0535826606cbc",
+      "bodyTextPrefix": "⫻ OCS · IRRP IRRP Cycle Transcript ist die Wahrheit. Die Runtime",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
