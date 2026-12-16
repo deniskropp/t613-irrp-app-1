@@ -74,22 +74,22 @@ export function sectionFor(
   decision?: "confirmed" | "denied",
 ): Section {
   if (type === "chat/turnStarted") {
-    return { id: nid("sec"), sigil: "×data/signal", body: note || "Neues Forschungssignal." };
+    return { id: nid("sec"), sigil: "⫻data/signal", body: note || "Neues Forschungssignal." };
   }
   if (type === "chat/delta") {
-    return { id: nid("sec"), sigil: "×data/note", body: note || "Anmerkung am Transcript." };
+    return { id: nid("sec"), sigil: "⫻data/note", body: note || "Anmerkung am Transcript." };
   }
   if (type === "chat/toolCallFailed") {
     return {
       id: nid("sec"),
-      sigil: "×data/tool",
+      sigil: "⫻data/tool",
       body: note || "Tool-Aufruf fehlgeschlagen. Muster für Assess.",
     };
   }
   if (type === "chat/toolCallConfirmed") {
     return {
       id: nid("sec"),
-      sigil: "×data/tool",
+      sigil: "⫻data/tool",
       body:
         decision === "denied"
           ? "KickGuard: Tool abgelehnt."
@@ -97,9 +97,9 @@ export function sectionFor(
     };
   }
   if (type === "meta/reflect") {
-    return { id: nid("sec"), sigil: "×meta/reflect", body: note || "MeTA-Reflexion zum Zyklus." };
+    return { id: nid("sec"), sigil: "⫻meta/reflect", body: note || "MeTA-Reflexion zum Zyklus." };
   }
-  return { id: nid("sec"), sigil: "×data/insight", body: note };
+  return { id: nid("sec"), sigil: "⫻data/insight", body: note };
 }
 
 export function outcomeFor(type: ActionType, decision?: "confirmed" | "denied"): string {
@@ -154,6 +154,6 @@ ${traces
   .join("\n")}
 
 ---
-Generated from ×component:TranscriptProjector surface. Transcript remains Source of Truth.
+Generated from ⫻component:TranscriptProjector surface. Transcript remains Source of Truth.
 `;
 }
