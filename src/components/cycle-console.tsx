@@ -3,13 +3,14 @@ import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import {
   AlertTriangle,
   Check,
+  Download,
   Play,
   RotateCcw,
   ScrollText,
   ShieldCheck,
   X,
 } from "lucide-react";
-import { PHASES, gateFor, type ActionType } from "@/lib/projector";
+import { PHASES, gateFor, generateAuditMarkdown, type ActionType } from "@/lib/projector";
 import { runPhase, type PhaseResult } from "@/lib/runtime.functions";
 import { useCycle } from "@/lib/store";
 
@@ -18,6 +19,7 @@ const ACTIONS: { type: ActionType; label: string }[] = [
   { type: "chat/delta", label: "Notiz" },
   { type: "chat/toolCallFailed", label: "Tool-Fehler" },
   { type: "chat/toolCallConfirmed", label: "Tool-Gate" },
+  { type: "meta/reflect", label: "MeTA" },
 ];
 
 export function CycleConsole() {
@@ -39,17 +41,19 @@ export function CycleConsole() {
   }, []);
 
   const counts = useMemo(() => {
-    const bucket = { failed: 0, confirmed: 0, insight: 0, other: 0 };
+    const bucket = { failed: 0, confirmed: 0, insight: 0, meta: 0, other: 0 };
     for (const trace of cycle.traces) {
       if (trace.outcome === "failed") bucket.failed += 1;
       else if (trace.outcome === "confirmed" || trace.outcome === "denied") bucket.confirmed += 1;
       else if (trace.outcome === "insight") bucket.insight += 1;
+      else if (trace.outcome === "meta") bucket.meta += 1;
       else bucket.other += 1;
     }
     return [
       { name: "Fehler", value: bucket.failed },
       { name: "Gates", value: bucket.confirmed },
       { name: "Insights", value: bucket.insight },
+      { name: "MeTA", value: bucket.meta },
       { name: "Sonst", value: bucket.other },
     ];
   }, [cycle.traces]);
@@ -101,11 +105,30 @@ export function CycleConsole() {
     cycle.setDraft(response.result);
   }
 
+  function downloadAudit() {
+    const md = generateAuditMarkdown({
+      objective: cycle.objective,
+      phase: cycle.phase,
+      coherence: cycle.coherence,
+      residual: cycle.residual,
+      transcript: cycle.transcript,
+      units: cycle.units,
+      traces: cycle.traces,
+    });
+    const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `irrp-audit-${new Date().toISOString().slice(0, 10)}.md`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col gap-5 px-4 py-5 pb-28 sm:px-6">
       <header className="flex flex-col gap-4 border-b border-line pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-mono text-xs tracking-[0.18em] text-teal uppercase">⫻ OCS · IRRP</p>
+          <p className="font-mono text-xs tracking-[0.18em] text-teal uppercase">× OCS · IRRP</p>
           <h1 className="mt-1 text-3xl font-semibold text-fg">IRRP Cycle</h1>
           <p className="mt-1 max-w-xl text-sm text-muted">
             Transcript ist die Wahrheit. Die Runtime schreibt nur einen Entwurf. Übernahme bleibt ein Consent.
@@ -251,14 +274,25 @@ export function CycleConsole() {
         <article className="rounded-card border border-line bg-surface">
           <header className="flex items-center justify-between border-b border-line px-4 py-3">
             <h2 className="text-base font-semibold">Audit-Spur</h2>
-            <button
-              type="button"
-              onClick={cycle.resetLive}
-              className="inline-flex min-h-11 items-center gap-1 text-sm text-muted hover:text-fg"
-            >
-              <RotateCcw className="size-4" aria-hidden="true" />
-              Zurücksetzen
-            </button>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={downloadAudit}
+                className="inline-flex min-h-11 items-center gap-1 text-sm text-muted hover:text-fg"
+                title="IRRP-ready Markdown export"
+              >
+                <Download className="size-4" aria-hidden="true" />
+                Export
+              </button>
+              <button
+                type="button"
+                onClick={cycle.resetLive}
+                className="inline-flex min-h-11 items-center gap-1 text-sm text-muted hover:text-fg"
+              >
+                <RotateCcw className="size-4" aria-hidden="true" />
+                Zurücksetzen
+              </button>
+            </div>
           </header>
           <ul className="flex max-h-80 flex-col gap-2 overflow-auto px-4 py-4 font-mono text-xs">
             {cycle.traces.map((trace) => (
