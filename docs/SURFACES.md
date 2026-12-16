@@ -1,12 +1,12 @@
 # Thin Surfaces — IRRP Cycle App
 
-Realized projections on ×component:TranscriptProjector + IRRP.
+Realized projections on ⫻component:TranscriptProjector + IRRP.
 
 ## IRRP Cycle Viewer
 `src/components/cycle-console.tsx`
 - Living objective editor
 - Phase stepper (Assess → … → MetaReflect)
-- Transcript SoT with × sigils
+- Transcript SoT with ⫻ sigils
 - Consent / KickGuard gates for client-dispatchable actions
 - Runtime phase execution (draft only; accept is explicit consent → KU + phase advance)
 - Audit trail + residual uncertainty
@@ -21,7 +21,7 @@ List of live and archived KUs; accept from runtime draft seals a new unit.
 Inline editor for the evolving objective; residual shown with the audit trail.
 
 ## MeTA Reflection Hook
-New action type `meta/reflect` (consent-gated) emits `×meta/reflect` section into the transcript. Supports the MeTA feedback layer (post-SoT meta-analysis → rule evolution → reseed).
+New action type `meta/reflect` (consent-gated) emits `⫻meta/reflect` section into the transcript. Supports the MeTA feedback layer (post-SoT meta-analysis → rule evolution → reseed).
 
 ## Audit Export
 `generateAuditMarkdown` in `src/lib/projector.ts` + Download button produces an IRRP-ready Markdown package (objective, transcript, KUs, traces) for SoT ingestion or external cycles.
